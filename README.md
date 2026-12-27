@@ -1,34 +1,23 @@
 # every-voice-matters-frontend
 
-## Project setup
+A single prerendered page built with Vue 3 and Vite, hosted on Cloudflare Pages. Needs Node 26 (`nvm use`).
+
 ```
-npm install
+npm install          # install dependencies
+npm run dev          # develop with hot reload
+npm run build        # prerender the production site into dist/
+npm run preview      # serve the production build locally
+npm test             # run unit tests
+npm run lint         # lint
+npm run type-check   # check types
 ```
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+## Deployment
 
-### Compiles and minifies for production
-```
-npm run build
-```
+Cloudflare Pages settings:
 
-### Run your tests
-```
-npm run test
-```
+- Build command: `npm run build`
+- Build output directory: `dist` (also set in `wrangler.toml`)
+- Node version: read from `.nvmrc`
 
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Run your unit tests
-```
-npm run test:unit
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+To try the built site with Cloudflare's redirects and 404 page, run `npx wrangler pages dev`.

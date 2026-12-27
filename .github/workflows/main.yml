@@ -2,8 +2,8 @@ name: Test
 
 on: [push]
 
-env:
-  NODE_VERSION: 10.x
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
@@ -11,13 +11,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout master
-        uses: actions/checkout@master
+      - name: Checkout
+        uses: actions/checkout@v4
       - name: Setup Node.js
-        uses: actions/setup-node@v1.1.0
+        uses: actions/setup-node@v4
         with:
-          version: 10.x
+          node-version-file: .nvmrc
+          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Check types
+        run: npm run type-check
       - name: Run tests
-        run: npm run test:unit
+        run: npm test
+      - name: Build
+        run: npm run build
