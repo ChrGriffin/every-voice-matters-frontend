@@ -1,95 +1,55 @@
 <template>
-    <div :class="className" @mouseover="hover = true" @mouseleave="hover = false" ref="event">
+    <div :class="['event', direction, { condensed }]" @mouseover="hover = true" @mouseleave="hover = false">
         <span class="date">{{ humanReadableDate }}</span>
         <h3>{{ name }}</h3>
-        <div class="content" :style="(condensed ? `height: ${contentHeight};` : '')">
+        <div ref="content" class="content" :style="(condensed ? `height: ${contentHeight};` : '')">
             <p>{{ text }}</p>
-            <a v-for="url in urls" :href="url.value" target="_blank">{{ url.label }}</a>
+            <a v-for="url in urls" :key="url.value" :href="url.value" target="_blank">{{ url.label }}</a>
         </div>
         <img v-if="condensed === false && icon !== null" class="icon" :src="icon" :alt="'Icon for event: ' + name" />
     </div>
 </template>
 
-<script lang="ts">
-    import {Component, Prop, Vue, Watch} from 'vue-property-decorator';
-    import { Direction } from '../types';
-    import { EventAttachment } from '@/repositories/types';
+<script setup lang="ts">
+    import { computed, ref, useTemplateRef, watch } from 'vue';
+    import type { Direction } from '@/components/types';
+    import type { EventAttachment } from '@/repositories/types';
 
-    @Component
-    export default class TimeLineEvent extends Vue {
-        @Prop() public name!: string;
-        @Prop() public text!: string;
-        @Prop() public condensed!: boolean;
-        @Prop() public date!: Date;
-        @Prop() public icon!: null|string;
-        @Prop() public direction!: Direction;
-        @Prop() public urls!: EventAttachment[];
-        @Prop() public images!: EventAttachment[];
+    const props = defineProps<{
+        name: string;
+        text: string;
+        condensed: boolean;
+        date: Date;
+        icon: null | string;
+        direction: Direction;
+        urls: EventAttachment[];
+        images: EventAttachment[];
+    }>();
 
-        public hover: boolean = false;
-        public contentHeight: string = '0';
+    // A fixed time zone keeps the prerendered date and the visitor's date the same.
+    const dateFormat = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+    });
 
-        @Watch('hover')
-        public onHoverChanged(val: boolean, oldVal: boolean) {
-            if (!this.condensed) {
-                return;
-            }
+    const content = useTemplateRef('content');
+    const hover = ref(false);
+    const contentHeight = ref('0');
 
-            this.contentHeight = val ? this.getPotentialContentHeight().toString() + 'px' : '0';
+    const humanReadableDate = computed(() => dateFormat.format(props.date));
+
+    watch(hover, (isHovered) => {
+        if (props.condensed) {
+            contentHeight.value = isHovered ? `${content.value?.scrollHeight ?? 0}px` : '0';
         }
-
-        get className(): string {
-            let classname = 'event ';
-
-            if (this.condensed) {
-                classname += 'condensed ';
-            }
-
-            classname += this.direction;
-            return classname;
-        }
-
-        get humanReadableDate(): string {
-            const months = [
-                'January',
-                'February',
-                'March',
-                'April',
-                'May',
-                'June',
-                'July',
-                'August',
-                'September',
-                'October',
-                'November',
-                'December',
-            ];
-            return `${months[this.date.getMonth()]} ${this.date.getDate()}, ${this.date.getUTCFullYear()}`;
-        }
-
-        private getPotentialContentHeight(): number {
-
-            // @ts-ignore
-            const clone = this.$refs.event.cloneNode(true);
-            clone.className = clone.className + ' getHeightClone';
-
-            const body = document.querySelector('.timeline');
-            if (body === null) {
-                return 0;
-            }
-            body.appendChild(clone);
-
-            clone.querySelector('.content').style.height = 'auto';
-            const height = parseInt(clone.querySelector('.content').offsetHeight);
-            body.removeChild(clone);
-
-            return height;
-        }
-    }
+    });
 </script>
 
 <style scoped lang="scss">
-    @import '../../assets/scss/variables';
+    @use 'sass:math';
+    @use '@/assets/scss/variables' as *;
 
     $iconUnderflow: $eventDotSize * 0.15;
 
@@ -110,7 +70,7 @@
             width: $eventDotSize;
             height: $eventDotSize;
             background-color: $red;
-            border-radius: $eventDotSize / 2;
+            border-radius: math.div($eventDotSize, 2);
             border: $timelineWidth solid $red;
             position: absolute;
             top: calc(50% - (#{$eventDotSize} / 2));
@@ -121,7 +81,7 @@
             position: absolute;
             width: $eventDotSize - $iconUnderflow;
             height: $eventDotSize - $iconUnderflow;
-            top: calc(50% - #{($eventDotSize - $iconUnderflow) / 2});
+            top: calc(50% - #{math.div($eventDotSize - $iconUnderflow, 2)});
             z-index: 3;
         }
 
@@ -130,11 +90,11 @@
             text-align: right;
 
             &:after {
-                right: -$eventToTimelineMargin - ($eventDotSize / 2);
+                right: -$eventToTimelineMargin - (math.div($eventDotSize, 2));
             }
 
             .icon {
-                right: -$eventToTimelineMargin - ($eventDotSize / 2) + ($iconUnderflow / 2);
+                right: -$eventToTimelineMargin - (math.div($eventDotSize, 2)) + (math.div($iconUnderflow, 2));
             }
 
             p {
@@ -146,11 +106,11 @@
             float: right;
 
             &:after {
-                left: -$eventToTimelineMargin - ($eventDotSize / 2);
+                left: -$eventToTimelineMargin - (math.div($eventDotSize, 2));
             }
 
             .icon {
-                left: -$eventToTimelineMargin - ($eventDotSize / 2) + ($iconUnderflow / 2);
+                left: -$eventToTimelineMargin - (math.div($eventDotSize, 2)) + (math.div($iconUnderflow, 2));
             }
         }
 
@@ -162,7 +122,7 @@
             &:after {
                 width: $condensedEventDotSize;
                 height: $condensedEventDotSize;
-                border-radius: $condensedEventDotSize / 2;
+                border-radius: math.div($condensedEventDotSize, 2);
                 top: calc(50% - (#{$condensedEventDotSize} / 2));
                 background-color: $backgroundColor;
             }
@@ -249,7 +209,7 @@
 
         .event {
             margin-top: 0;
-            width: calc(100% - #{$timelineWidth - ($eventDotSize / 2)} - #{$eventDotSize + ($timelineWidth / 2)} - #{$sectionPadding});
+            width: calc(100% - #{$timelineWidth - (math.div($eventDotSize, 2))} - #{$eventDotSize + (math.div($timelineWidth, 2))} - #{$sectionPadding});
 
             &.left, &.right {
                 float: left;
@@ -257,7 +217,7 @@
 
                 &:after {
                     left: unset;
-                    right: -(($eventDotSize - $timelineWidth) / 2) - $eventToTimelineMargin + $timelineSmallScreenRightOffset;
+                    right: -(math.div($eventDotSize - $timelineWidth, 2)) - $eventToTimelineMargin + $timelineSmallScreenRightOffset;
                 }
 
                 p {
@@ -266,19 +226,19 @@
 
                 .icon {
                     left: unset;
-                    right: -$eventToTimelineMargin - (($eventDotSize - $timelineWidth) / 2) + ($iconUnderflow / 2) + $timelineSmallScreenRightOffset;
+                    right: -$eventToTimelineMargin - (math.div($eventDotSize - $timelineWidth, 2)) + (math.div($iconUnderflow, 2)) + $timelineSmallScreenRightOffset;
                 }
             }
 
             &.condensed {
-                width: calc(70% - #{$timelineWidth - ($eventDotSize / 2)} - #{$eventDotSize + ($timelineWidth / 2)} - #{$sectionPadding});
+                width: calc(70% - #{$timelineWidth - (math.div($eventDotSize, 2))} - #{$eventDotSize + (math.div($timelineWidth, 2))} - #{$sectionPadding});
 
                 &.left, &.right {
                     margin-left: 30%;
 
                     &:after {
                         left: unset;
-                        right: calc(-#{$eventToTimelineMargin} - #{($condensedEventDotSize - $timelineWidth) / 2} + #{$timelineSmallScreenRightOffset});
+                        right: calc(-#{$eventToTimelineMargin} - #{math.div($condensedEventDotSize - $timelineWidth, 2)} + #{$timelineSmallScreenRightOffset});
                     }
                 }
             }
@@ -289,7 +249,7 @@
         .event {
 
             &.condensed {
-                width: calc(100% - #{$timelineWidth - ($eventDotSize / 2)} - #{$eventDotSize + ($timelineWidth / 2)} - #{$sectionPadding});
+                width: calc(100% - #{$timelineWidth - (math.div($eventDotSize, 2))} - #{$eventDotSize + (math.div($timelineWidth, 2))} - #{$sectionPadding});
 
                 &.left, &.right {
                     margin-left: 0;

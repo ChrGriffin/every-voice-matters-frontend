@@ -1,11 +1,8 @@
+import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import TimeLine from '@/components/TimeLine/TimeLine.vue';
 import TimeLineEvent from '@/components/TimeLine/TimeLineEvent.vue';
-import * as TimelineRepository from '@/repositories/TimelineEventsRepository';
-import { ImportMock } from 'ts-mock-imports';
-import {Event} from '@/repositories/types';
-
-const MockedTimelineRepository = ImportMock.mockClass(TimelineRepository);
+import type { Event } from '@/repositories/types';
 
 const events: Event[] = [
     {
@@ -52,53 +49,38 @@ const events: Event[] = [
 
 describe('TimeLine.vue', () => {
 
-    beforeEach(() => {
-        MockedTimelineRepository.restore();
-        MockedTimelineRepository.mock('getEvents', events);
-    });
-
-    it('renders a timeline of events from the API', (done) => {
+    it('renders a timeline of events from the repository', () => {
 
         const wrapper = mount(TimeLine, {
-            propsData: {
-                timelineEventsRepository: MockedTimelineRepository.getMockInstance(),
+            props: {
+                timelineEventsRepository: { getEvents: () => events },
             },
         });
 
-        wrapper.vm.$nextTick(() => {
-
-            const pageEvents = wrapper.findAll(TimeLineEvent);
-            expect(pageEvents).toHaveLength(5);
-            events.forEach((event) => {
-                expect(wrapper.text()).toContain(event.name);
-            });
-
-            done();
+        expect(wrapper.findAllComponents(TimeLineEvent)).toHaveLength(5);
+        events.forEach((event) => {
+            expect(wrapper.text()).toContain(event.name);
         });
     });
 
-    it('changes event direction after an uncondensed event', (done) => {
+    it('changes event direction after an uncondensed event', () => {
 
         const wrapper = mount(TimeLine, {
-            propsData: {
-                timelineEventsRepository: MockedTimelineRepository.getMockInstance(),
+            props: {
+                timelineEventsRepository: { getEvents: () => events },
             },
         });
 
-        wrapper.vm.$nextTick(() => {
+        let expectation = 'right';
+        const pageEvents = wrapper.findAllComponents(TimeLineEvent);
+        expect(pageEvents).toHaveLength(5);
 
-            let expectation = 'right';
-            const pageEvents = wrapper.findAll(TimeLineEvent);
-
-            for (let i = 0; i < pageEvents.length; i++) {
-                if (! pageEvents.at(i).vm.$props.condensed) {
-                    expectation = (expectation === 'right' ? 'left' : 'right');
-                }
-
-                expect(pageEvents.at(i).vm.$props.direction).toBe(expectation);
+        pageEvents.forEach((pageEvent) => {
+            if (!pageEvent.props('condensed')) {
+                expectation = (expectation === 'right' ? 'left' : 'right');
             }
 
-            done();
+            expect(pageEvent.props('direction')).toBe(expectation);
         });
     });
 });

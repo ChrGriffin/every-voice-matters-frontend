@@ -1,16 +1,8 @@
-import { createLocalVue, mount } from '@vue/test-utils';
+import { describe, expect, it } from 'vitest';
+import { mount } from '@vue/test-utils';
 import CommunityArtGrid from '@/components/CommunityArt/CommunityArtGrid.vue';
 import CommunityArtItem from '@/components/CommunityArt/CommunityArtItem.vue';
-import * as CommunityArtRepository from '@/repositories/CommunityArtRepository';
-import { ImportMock } from 'ts-mock-imports';
-import { CommunityArt } from '@/repositories/types';
-
-const MockedCommunityArtRepository = ImportMock.mockClass(CommunityArtRepository);
-
-// fake the masonry directives to suppress test warnings
-const localVue = createLocalVue();
-localVue.directive('masonry', () => { /**/ });
-localVue.directive('masonry-tile', () => { /**/ });
+import type { CommunityArt } from '@/repositories/types';
 
 const communityArt: CommunityArt[] = [
     {
@@ -41,30 +33,17 @@ const communityArt: CommunityArt[] = [
 
 describe('CommunityArtGrid.vue', () => {
 
-    beforeEach(() => {
-        MockedCommunityArtRepository.restore();
-        MockedCommunityArtRepository.mock('getArt', communityArt);
-    });
-
-    it('renders a grid of community art', (done) => {
+    it('renders a grid of community art', () => {
 
         const wrapper = mount(CommunityArtGrid, {
-            localVue,
-            propsData: {
-                communityArtRepository: MockedCommunityArtRepository.getMockInstance(),
+            props: {
+                communityArtRepository: { getArt: () => communityArt },
             },
         });
 
-        wrapper.vm.$nextTick(() => {
-
-            const pageCommunityArt = wrapper.findAll(CommunityArtItem);
-            expect(pageCommunityArt).toHaveLength(3);
-            communityArt.forEach((art) => {
-                const image = wrapper.find(`img[src="${art.image}"]`).element;
-                expect(image).toBeTruthy();
-            });
-
-            done();
+        expect(wrapper.findAllComponents(CommunityArtItem)).toHaveLength(3);
+        communityArt.forEach((art) => {
+            expect(wrapper.find(`img[src="${art.image}"]`).exists()).toBe(true);
         });
     });
 });

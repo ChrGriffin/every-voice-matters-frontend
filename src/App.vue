@@ -1,53 +1,25 @@
 <template>
-    <div id="app">
-        <transition name="fade"
-                    mode="out-in"
-                    @beforeLeave="beforeLeave"
-                    @enter="enter"
-                    @afterEnter="afterEnter">
-            <router-view />
-        </transition>
-        <site-footer />
-    </div>
+    <home />
+    <site-footer />
 </template>
 
-<script lang="ts">
-    import Vue from 'vue';
-    import Component from 'vue-class-component';
+<script setup lang="ts">
     import SiteFooter from '@/components/SiteFooter.vue';
-
-    @Component({
-        components: { SiteFooter },
-    })
-
-    export default class App extends Vue {
-        private prevHeight: null|string = '0';
-
-        public beforeLeave(element: HTMLElement): void {
-            this.prevHeight = getComputedStyle(element).height;
-        }
-
-        public enter(element: HTMLElement): void {
-            const { height } = getComputedStyle(element);
-
-            element.style.height = this.prevHeight;
-
-            setTimeout(() => {
-                element.style.height = height;
-            });
-        }
-
-        public afterEnter(element: HTMLElement): void {
-            element.style.height = 'auto';
-        }
-    }
+    import Home from '@/views/Home.vue';
 </script>
 
 <style lang="scss">
-    @import './../node_modules/css-reset-and-normalize/scss/reset-and-normalize';
-    @import './../node_modules/blear.scss.clearfix/src/index';
-    @import './assets/scss/variables.scss';
-    @import url('https://fonts.googleapis.com/css?family=Roboto:400,400i&display=swap');
+    @use 'css-reset-and-normalize/scss/reset-and-normalize';
+    @use '@/assets/scss/variables' as *;
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 60px; // height of the fixed nav
+
+        @media (prefers-reduced-motion: reduce) {
+            scroll-behavior: auto;
+        }
+    }
 
     @font-face {
         font-family: 'big-noodle-titling-oblique';
@@ -76,7 +48,11 @@
     }
 
     .row {
-        @include clearfix();
+        &::after {
+            content: '';
+            display: table;
+            clear: both;
+        }
     }
 
     h1, h2 {
@@ -132,19 +108,6 @@
     section .timeline {
         padding-left: $sectionPadding;
         padding-right: $sectionPadding;
-    }
-
-    .fade-enter-active,
-    .fade-leave-active {
-        transition-duration: 0.3s;
-        transition-property: height, opacity;
-        transition-timing-function: ease;
-        overflow: hidden;
-    }
-
-    .fade-enter,
-    .fade-leave-active {
-        opacity: 0
     }
 
     @media screen and (max-width: $smallScreen) {

@@ -1,42 +1,29 @@
 <template>
     <header>
         <h1>
-            <span :class="(spanOneIsVisible ? 'visible' : '')">Every.</span><br/>
-            <span :class="(spanTwoIsVisible ? 'visible' : '')">Voice.</span><br/>
-            <span :class="(spanThreeIsVisible ? 'visible' : '')">Matters.</span>
+            <span :class="{ visible: visibleLines >= 1 }">Every.</span><br/>
+            <span :class="{ visible: visibleLines >= 2 }">Voice.</span><br/>
+            <span :class="{ visible: visibleLines >= 3 }">Matters.</span>
         </h1>
     </header>
 </template>
 
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
+<script setup lang="ts">
+    import { onMounted, ref } from 'vue';
 
-    @Component({})
-    export default class SiteHero extends Vue {
-        public spanOneIsVisible: boolean = false;
-        public spanTwoIsVisible: boolean = false;
-        public spanThreeIsVisible: boolean = false;
+    const LINE_DELAY = 1400;
 
-        private lineDelay: number = 1400;
+    const visibleLines = ref(0);
 
-        private mounted() {
-            setTimeout(() => {
-                this.spanOneIsVisible = true;
-            }, this.lineDelay);
-
-            setTimeout(() => {
-                this.spanTwoIsVisible = true;
-            }, (this.lineDelay + 100) * 2);
-
-            setTimeout(() => {
-                this.spanThreeIsVisible = true;
-            }, (this.lineDelay + 100) * 3);
-        }
-    }
+    onMounted(() => {
+        setTimeout(() => visibleLines.value = 1, LINE_DELAY);
+        setTimeout(() => visibleLines.value = 2, (LINE_DELAY + 100) * 2);
+        setTimeout(() => visibleLines.value = 3, (LINE_DELAY + 100) * 3);
+    });
 </script>
 
 <style scoped lang="scss">
-    @import '../assets/scss/variables';
+    @use '@/assets/scss/variables' as *;
 
     header {
         padding: 8rem 0 9rem;

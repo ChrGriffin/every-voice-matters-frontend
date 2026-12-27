@@ -1,5 +1,5 @@
 <template>
-    <section id="timeline">
+    <section id="timeline" ref="section">
         <h2>Timeline of Events</h2>
         <div class="row">
             <time-line/>
@@ -7,26 +7,16 @@
     </section>
 </template>
 
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
+<script setup lang="ts">
+    import { useTemplateRef } from 'vue';
     import TimeLine from '@/components/TimeLine/TimeLine.vue';
-    import { jarallax } from 'jarallax';
+    import { useParallax } from '@/composables/useParallax';
 
-    @Component({
-        components: { TimeLine },
-    })
-
-    export default class TimeLineSection extends Vue {
-        private mounted() {
-            jarallax(document.querySelector('section#timeline'), {
-                speed: 0.6,
-            });
-        }
-    }
+    useParallax(useTemplateRef('section'));
 </script>
 
 <style lang="scss" scoped>
-    @import './../../assets/scss/variables';
+    @use '@/assets/scss/variables' as *;
 
     .row {
         margin: 0 auto;

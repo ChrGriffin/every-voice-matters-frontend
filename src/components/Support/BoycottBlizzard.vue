@@ -15,15 +15,3 @@
         </ul>
     </div>
 </template>
-
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
-
-    @Component({})
-    export default class BoycottBlizzard extends Vue {
-    }
-</script>
-
-<style lang="scss" scoped>
-    @import './../../assets/scss/variables';
-</style>

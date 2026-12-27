@@ -12,20 +12,18 @@
     </div>
 </template>
 
-<script lang="ts">
-    import { Component, Prop, Vue } from 'vue-property-decorator';
-    import { CommunityArtAuthor } from '@/repositories/types';
+<script setup lang="ts">
+    import type { CommunityArtAuthor } from '@/repositories/types';
 
-    @Component({})
-    export default class CommunityArtItem extends Vue {
-        @Prop() public image!: string;
-        @Prop() public label!: string;
-        @Prop() public author!: CommunityArtAuthor;
-    }
+    defineProps<{
+        image: string;
+        label: string;
+        author: CommunityArtAuthor;
+    }>();
 </script>
 
 <style lang="scss" scoped>
-    @import './../../assets/scss/variables';
+    @use '@/assets/scss/variables' as *;
 
     .item {
         margin-bottom: 20px;

@@ -1,25 +1,22 @@
 <template>
-    <scrollactive :offset="60">
+    <nav>
         <ul>
-            <li><a href="#summary" class="scrollactive-item">Summary</a></li>
-            <li><a href="#timeline" class="scrollactive-item">Timeline<span> of Events</span></a></li>
-            <li><a href="#support" class="scrollactive-item">Support</a></li>
-            <li><a href="#community-art" class="scrollactive-item"><span>Community </span>Art</a></li>
+            <li><a href="#summary" :class="{ 'is-active': activeSection === 'summary' }">Summary</a></li>
+            <li><a href="#timeline" :class="{ 'is-active': activeSection === 'timeline' }">Timeline<span> of Events</span></a></li>
+            <li><a href="#support" :class="{ 'is-active': activeSection === 'support' }">Support</a></li>
+            <li><a href="#community-art" :class="{ 'is-active': activeSection === 'community-art' }"><span>Community </span>Art</a></li>
         </ul>
-    </scrollactive>
+    </nav>
 </template>
 
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
+<script setup lang="ts">
+    import { useActiveSection } from '@/composables/useActiveSection';
 
-    @Component({})
-    export default class MainNav extends Vue {
-
-    }
+    const activeSection = useActiveSection(['summary', 'timeline', 'support', 'community-art']);
 </script>
 
 <style scoped lang="scss">
-    @import './../assets/scss/variables';
+    @use '@/assets/scss/variables' as *;
 
     nav {
         background: $black;

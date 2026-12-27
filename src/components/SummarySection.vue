@@ -13,23 +13,15 @@
             </div>
 
             <div class="column">
-                <img :src="require('../assets/images/raynor.png')" alt="Fight for Freedom poster with Jim Raynor">
+                <img src="@/assets/images/raynor.png" alt="Fight for Freedom poster with Jim Raynor">
             </div>
         </div>
     </section>
 </template>
 
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
-
-    @Component({})
-    export default class SiteHero extends Vue {
-
-    }
-</script>
-
 <style scoped lang="scss">
-    @import '../assets/scss/variables';
+    @use 'sass:math';
+    @use '@/assets/scss/variables' as *;
 
     section {
         text-align: left;
@@ -45,12 +37,12 @@
         .column {
 
             &:first-child {
-                padding-right: $sectionPadding / 2;
+                padding-right: math.div($sectionPadding, 2);
                 width: 67%;
             }
 
             &:last-child {
-                padding-left: $sectionPadding / 2;
+                padding-left: math.div($sectionPadding, 2);
                 width: 33%;
             }
         }

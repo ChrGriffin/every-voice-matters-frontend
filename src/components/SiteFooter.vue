@@ -1,37 +1,19 @@
 <template>
     <footer>
         <div class="row">
-            <nav>
-                <ul>
-                    <li><router-link :to="{name: 'home'}" exact>Home</router-link></li>
-                    <li><router-link :to="{name: 'contact'}">Contact</router-link></li>
-                </ul>
-            </nav>
-        </div>
-
-        <div class="row">
             <ul class="links">
                 <li><a href="https://www.gamersforfreedom.com/" target="_blank">Gamers for Freedom</a></li>
             </ul>
 
             <div class="powered">
-                Powered by <a href="https://vuejs.org/" target="_blank"><img :src="require('./../assets/images/vue.png')" alt="Vue.js logo" /></a>
+                Powered by <a href="https://vuejs.org/" target="_blank"><img src="@/assets/images/vue.png" alt="Vue.js logo" /></a>
             </div>
         </div>
     </footer>
 </template>
 
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
-
-    @Component({})
-    export default class SiteFooter extends Vue {
-
-    }
-</script>
-
 <style scoped lang="scss">
-    @import './../assets/scss/variables';
+    @use '@/assets/scss/variables' as *;
 
     footer {
         background: $black;
@@ -45,10 +27,6 @@
             max-width: $textWidth;
             margin: 0 auto;
             display: flex;
-        }
-
-        nav {
-            flex: 1;
         }
 
         ul {
@@ -65,10 +43,6 @@
                     text-decoration: none;
                     margin: 0 1rem;
                     font-size: 1.6rem;
-
-                    &.router-link-active {
-                        color: $red;
-                    }
 
                     &:hover {
                         color: $yellow;
