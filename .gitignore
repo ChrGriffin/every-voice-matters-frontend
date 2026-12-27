@@ -19,3 +19,7 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Build caches
+.wrangler
+.vite-ssg-temp

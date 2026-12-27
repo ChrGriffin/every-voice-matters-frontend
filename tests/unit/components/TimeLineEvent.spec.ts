@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { shallowMount } from '@vue/test-utils';
 import TimeLineEvent from '@/components/TimeLine/TimeLineEvent.vue';
 import { Direction } from '@/components/types';
@@ -19,7 +20,7 @@ describe('TimeLineEvent.vue', () => {
     it('displays as condensed or not', () => {
 
         const condensedWrapper = shallowMount(TimeLineEvent, {
-            propsData: {
+            props: {
                 name: props.name,
                 text: props.text,
                 condensed: true,
@@ -32,7 +33,7 @@ describe('TimeLineEvent.vue', () => {
         });
 
         const nonCondensedWrapper = shallowMount(TimeLineEvent, {
-            propsData: {
+            props: {
                 name: props.name,
                 text: props.text,
                 condensed: false,
@@ -51,7 +52,7 @@ describe('TimeLineEvent.vue', () => {
     it('displays on the left or the right', () => {
 
         const leftWrapper = shallowMount(TimeLineEvent, {
-            propsData: {
+            props: {
                 name: props.name,
                 text: props.text,
                 condensed: props.condensed,
@@ -64,7 +65,7 @@ describe('TimeLineEvent.vue', () => {
         });
 
         const rightWrapper = shallowMount(TimeLineEvent, {
-            propsData: {
+            props: {
                 name: props.name,
                 text: props.text,
                 condensed: props.condensed,
@@ -83,7 +84,7 @@ describe('TimeLineEvent.vue', () => {
     it('displays the event content', () => {
 
         const wrapper = shallowMount(TimeLineEvent, {
-            propsData: {
+            props: {
                 name: 'Geralt',
                 text: 'of Rivia',
                 condensed: props.condensed,
@@ -103,7 +104,7 @@ describe('TimeLineEvent.vue', () => {
     it('displays the event attachments', () => {
 
         const wrapper = shallowMount(TimeLineEvent, {
-            propsData: {
+            props: {
                 name: props.name,
                 text: props.text,
                 condensed: props.condensed,
@@ -128,7 +129,6 @@ describe('TimeLineEvent.vue', () => {
         });
 
         const url = wrapper.find('a').element;
-        const image = wrapper.find('img').element;
 
         expect(url).toBeTruthy();
         expect(url.getAttribute('href')).toBe('https://www.geralt-rivia.of');
@@ -138,7 +138,7 @@ describe('TimeLineEvent.vue', () => {
     it('displays the event icon if the event is uncondensed', () => {
 
         const uncondensedWrapper = shallowMount(TimeLineEvent, {
-            propsData: {
+            props: {
                 name: props.name,
                 text: props.text,
                 condensed: false,
@@ -151,7 +151,7 @@ describe('TimeLineEvent.vue', () => {
         });
 
         const condensedWrapper = shallowMount(TimeLineEvent, {
-            propsData: {
+            props: {
                 name: props.name,
                 text: props.text,
                 condensed: true,
@@ -163,12 +163,23 @@ describe('TimeLineEvent.vue', () => {
             },
         });
 
-        expect(condensedWrapper.find('.icon').element).toBeUndefined();
+        expect(condensedWrapper.find('.icon').exists()).toBe(false);
         expect(uncondensedWrapper.find('.icon').element).toBeTruthy();
         expect(uncondensedWrapper.find('.icon').element.getAttribute('src'))
             .toBe('/images/icon.svg');
     });
 
-    // TODO: test that a condensed TimeLineEvent expands when hovered
-    // TODO: this is difficult to test in a unit test context because the functionality requires a .timeline wrapper
+    it('expands a condensed event while it is hovered', async () => {
+
+        const wrapper = shallowMount(TimeLineEvent, { props: { ...props, condensed: true } });
+        const content = wrapper.find<HTMLElement>('.content').element;
+        Object.defineProperty(content, 'scrollHeight', { value: 120 });
+        expect(parseInt(content.style.height, 10)).toBe(0);
+
+        await wrapper.trigger('mouseover');
+        expect(content.style.height).toBe('120px');
+
+        await wrapper.trigger('mouseleave');
+        expect(parseInt(content.style.height, 10)).toBe(0);
+    });
 });

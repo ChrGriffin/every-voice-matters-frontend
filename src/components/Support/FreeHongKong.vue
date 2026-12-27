@@ -22,16 +22,8 @@
     </div>
 </template>
 
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
-
-    @Component({})
-    export default class FreeHongKong extends Vue {
-    }
-</script>
-
 <style lang="scss" scoped>
-    @import './../../assets/scss/variables';
+    @use '@/assets/scss/variables' as *;
 
     h3 {
         text-align: left;

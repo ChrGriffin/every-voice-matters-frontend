@@ -1,5 +1,5 @@
 <template>
-    <section id="community-art">
+    <section id="community-art" ref="section">
         <h2>Community Art</h2>
         <div class="row">
             <community-art-grid />
@@ -7,25 +7,16 @@
     </section>
 </template>
 
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
+<script setup lang="ts">
+    import { useTemplateRef } from 'vue';
     import CommunityArtGrid from '@/components/CommunityArt/CommunityArtGrid.vue';
-    import { jarallax } from 'jarallax';
+    import { useParallax } from '@/composables/useParallax';
 
-    @Component({
-        components: { CommunityArtGrid },
-    })
-    export default class CommunityArtSection extends Vue {
-        private mounted() {
-            jarallax(document.querySelector('section#community-art'), {
-                speed: 0.6,
-            });
-        }
-    }
+    useParallax(useTemplateRef('section'));
 </script>
 
 <style lang="scss" scoped>
-    @import './../../assets/scss/variables';
+    @use '@/assets/scss/variables' as *;
 
     .row {
         margin: 0 auto;

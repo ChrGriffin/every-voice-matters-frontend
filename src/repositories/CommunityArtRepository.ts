@@ -1,4 +1,4 @@
-import { CommunityArt } from './types';
+import type { CommunityArt } from './types';
 
 export default class CommunityArtRepository {
 
@@ -45,14 +45,6 @@ export default class CommunityArtRepository {
                 },
             },
             {
-                image: 'https://preview.redd.it/j1sz8uh6tmr31.png?width=960&crop=smart&auto=webp&s=fdbf7b2d3b3ddad970a2e3b9d9ff75452db4ad0d',
-                description: 'Mei holding Free Hong Kong sign',
-                author: {
-                    name: 'Yusei',
-                    url: 'https://www.reddit.com/user/pilotships/',
-                },
-            },
-            {
                 image: 'https://preview.redd.it/13glqirx4lr31.jpg?width=640&crop=smart&auto=webp&s=5f5d6775124e687a296c332a9c2e3f9023de4278',
                 description: 'Mei holding a Hong Kong flag',
                 author: {
@@ -93,14 +85,6 @@ export default class CommunityArtRepository {
                 },
             },
             {
-                image: 'https://res.cloudinary.com/teepublic/image/private/s--nMu3jfOO--/t_Preview/b_rgb:6e2229,c_limit,f_jpg,h_630,q_90,w_630/v1570678903/production/designs/6271015_1.jpg',
-                description: 'Mei\'s Overwatch icon with a covered eye and a facemask',
-                author: {
-                    name: 'PeregrineStudios',
-                    url: 'https://www.teepublic.com/t-shirt/6271015-mei-supports-hong-kong?store_id=91685',
-                },
-            },
-            {
                 image: 'https://images.ctfassets.net/hdj76fsccgd5/1RoJ6JuXSSQLOXIt4dIfsF/fdeac3dbda5d42502620455dd0ae7861/7.png',
                 description: 'Mei covering her eye with her fist in the air',
                 author: {
@@ -114,14 +98,6 @@ export default class CommunityArtRepository {
                 author: {
                     name: 'Silvandar',
                     url: 'https://silvandar.tumblr.com/',
-                },
-            },
-            {
-                image: 'https://res.cloudinary.com/teepublic/image/private/s--KBab063r--/t_Preview/b_rgb:191919,c_limit,f_jpg,h_630,q_90,w_630/v1570799165/production/designs/6288675_0.jpg',
-                description: 'Mei with two Hong Kong flags',
-                author: {
-                    name: 'Aleks Kamerad',
-                    url: 'https://www.teepublic.com/pl/koszulka/6288675-mei-free-hong-kong?store_id=166664',
                 },
             },
             {
@@ -197,14 +173,6 @@ export default class CommunityArtRepository {
                 },
             },
             {
-                image: 'https://scontent-yyz1-1.cdninstagram.com/vp/a93821ec2fa49dabc2c8fb483b355fc4/5E27FC35/t51.2885-15/e35/s1080x1080/74687632_1636725199792183_7128597194021099517_n.jpg?_nc_ht=scontent-yyz1-1.cdninstagram.com&_nc_cat=107',
-                description: 'Mei helping a Hong Kong protestor',
-                author: {
-                    name: '@templeoftales',
-                    url: 'https://www.instagram.com/templeoftales/',
-                },
-            },
-            {
                 image: 'https://i.imgur.com/RdV4gF6.jpg',
                 description: 'Mei encouraging the Hong Kong protestors to "keep going"',
                 author: {
@@ -253,14 +221,6 @@ export default class CommunityArtRepository {
                 },
             },
             {
-                image: 'https://preview.redd.it/wg5wbox2x7s31.png?width=960&crop=smart&auto=webp&s=04270ae4b2abe4e1548afaaa2d97a07e71f48848',
-                description: 'Mei crouching down with a face mask and an umbrella',
-                author: {
-                    name: 'wowtragic',
-                    url: 'https://www.reddit.com/user/wowtragic/',
-                },
-            },
-            {
                 image: 'https://preview.redd.it/8t2cv3xkc4s31.jpg?width=960&crop=smart&auto=webp&s=7ca791734e3639646eba975a42d011624a6c93cb',
                 description: 'Mei wearing a Free HK shirt',
                 author: {
@@ -274,22 +234,6 @@ export default class CommunityArtRepository {
                 author: {
                     name: '@raptorleaf',
                     url: 'https://www.instagram.com/raptorleaf/',
-                },
-            },
-            {
-                image: 'https://preview.redd.it/l7gw55lxh4s31.jpg?width=960&crop=smart&auto=webp&s=bce621f42ec73649bc898e17f0faac3b1132df00',
-                description: 'Mei encouraging Hong Kongers to "hang in there"',
-                author: {
-                    name: 'lonku',
-                    url: 'https://www.reddit.com/user/lonku/',
-                },
-            },
-            {
-                image: 'https://preview.redd.it/nopf2pbjp4s31.jpg?width=640&crop=smart&auto=webp&s=7e313fba84fe1f553ca3add22fcbdd316db251df',
-                description: 'Mei with an umbrella next to a communist flag with the communist logo crossed out',
-                author: {
-                    name: 'Wertzuk',
-                    url: 'https://www.reddit.com/user/Wertzuk/',
                 },
             },
             {

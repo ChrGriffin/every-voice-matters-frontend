@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { shallowMount } from '@vue/test-utils';
 import CommunityArtItem from '@/components/CommunityArt/CommunityArtItem.vue';
 
@@ -15,7 +16,7 @@ describe('CommunityArtItem.vue', () => {
     it('displays the image', () => {
 
         const wrapper = shallowMount(CommunityArtItem, {
-            propsData: props,
+            props,
         });
 
         expect(wrapper.find('img').element).toBeTruthy();
@@ -26,7 +27,7 @@ describe('CommunityArtItem.vue', () => {
     it('applies the image alt tag', () => {
 
         const wrapper = shallowMount(CommunityArtItem, {
-            propsData: props,
+            props,
         });
 
         expect(wrapper.find('img').element).toBeTruthy();
@@ -37,7 +38,7 @@ describe('CommunityArtItem.vue', () => {
     it('provides a link to the image', () => {
 
         const wrapper = shallowMount(CommunityArtItem, {
-            propsData: props,
+            props,
         });
 
         expect(wrapper.find(`a[href="${props.image}"]`).element).toBeTruthy();
@@ -46,7 +47,7 @@ describe('CommunityArtItem.vue', () => {
     it('displays the author\'s name and url', () => {
 
         const wrapper = shallowMount(CommunityArtItem, {
-            propsData: props,
+            props,
         });
 
         const link = wrapper.find(`.source a[href="${props.author.url}"]`).element;
@@ -57,7 +58,7 @@ describe('CommunityArtItem.vue', () => {
     it('displays the author\'s name without a url if the author has no url', () => {
 
         const wrapper = shallowMount(CommunityArtItem, {
-            propsData: {
+            props: {
                 image: props.image,
                 label: props.label,
                 author: {

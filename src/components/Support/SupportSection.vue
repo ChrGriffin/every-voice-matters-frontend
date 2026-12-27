@@ -12,21 +12,14 @@
     </section>
 </template>
 
-<script lang="ts">
-    import { Component, Vue } from 'vue-property-decorator';
+<script setup lang="ts">
     import BoycottBlizzard from '@/components/Support/BoycottBlizzard.vue';
     import FreeHongKong from '@/components/Support/FreeHongKong.vue';
-
-    @Component({
-        components: { FreeHongKong, BoycottBlizzard },
-    })
-
-    export default class SupportSection extends Vue {
-    }
 </script>
 
 <style lang="scss" scoped>
-    @import './../../assets/scss/variables';
+    @use 'sass:math';
+    @use '@/assets/scss/variables' as *;
 
     .row {
         max-width: $textWidth;
@@ -38,11 +31,11 @@
         flex: 1;
 
         &:first-child {
-            padding-right: $sectionPadding / 2;
+            padding-right: math.div($sectionPadding, 2);
         }
 
         &:last-child {
-            padding-left: $sectionPadding / 2;
+            padding-left: math.div($sectionPadding, 2);
         }
     }
 

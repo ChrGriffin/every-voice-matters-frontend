@@ -1,12 +1,13 @@
+import { describe, expect, it } from 'vitest';
 import { shallowMount } from '@vue/test-utils';
-import AnnouncementSection from "@/components/AnnouncementSection.vue";
+import AnnouncementSection from '@/components/AnnouncementSection.vue';
 
 describe('AnnouncementSection.vue', () => {
 
     it('displays the passed announcement text and url', () => {
 
         const wrapper = shallowMount(AnnouncementSection, {
-            propsData: {
+            props: {
                 text: 'Geralt of Rivia',
                 url: 'https://geralt.of/rivia'
             },

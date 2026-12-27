@@ -1,6 +1,6 @@
 <template>
     <div class="timeline">
-        <div class="row" v-for="event in events">
+        <div class="row" v-for="event in events" :key="event.name">
             <time-line-event :name="event.name"
                              :text="event.text"
                              :condensed="event.condensed"
@@ -13,63 +13,42 @@
     </div>
 </template>
 
-<script lang="ts">
-    import { Component, Prop, Vue } from 'vue-property-decorator';
-    import TimelineEventsRepository from '@/repositories/TimelineEventsRepository';
-    import { Event, EventAttachment, EventAttachmentType } from '@/repositories/types';
+<script setup lang="ts">
     import TimeLineEvent from '@/components/TimeLine/TimeLineEvent.vue';
     import { Direction } from '@/components/types';
+    import TimelineEventsRepository from '@/repositories/TimelineEventsRepository';
+    import { EventAttachmentType } from '@/repositories/types';
+    import type { Event, EventAttachment } from '@/repositories/types';
 
-    @Component({
-        components: { TimeLineEvent },
-    })
+    const props = withDefaults(defineProps<{
+        timelineEventsRepository?: Pick<TimelineEventsRepository, 'getEvents'>;
+    }>(), {
+        timelineEventsRepository: () => new TimelineEventsRepository(),
+    });
 
-    export default class TimeLine extends Vue {
-        @Prop({
-            default: () => {
-                return new TimelineEventsRepository();
-            },
-        }) public timelineEventsRepository!: TimelineEventsRepository;
+    const events = props.timelineEventsRepository.getEvents();
 
-        public events: Event[] = [];
+    // Each uncondensed event switches sides; condensed events stay on the side of the one before.
+    function getDirection(event: Event): Direction {
+        const uncondensed = events
+            .slice(0, events.indexOf(event) + 1)
+            .filter(({ condensed }) => !condensed);
 
-        public getEvents(): void {
-            this.events = this.timelineEventsRepository.getEvents();
-        }
+        return uncondensed.length % 2 === 0 ? Direction.right : Direction.left;
+    }
 
-        public getDirection(event: Event): Direction {
-            const eventIndex = this.events.indexOf(event);
-            let direction = Direction.right;
+    function filterUrls(attachment: EventAttachment): boolean {
+        return attachment.type === EventAttachmentType.url;
+    }
 
-            let currentIndex = 0;
-            do {
-                if (!this.events[currentIndex].condensed) {
-                    direction = (direction === Direction.right ? Direction.left : Direction.right);
-                }
-
-                currentIndex++;
-            }
-            while (eventIndex >= currentIndex);
-
-            return direction;
-        }
-
-        public filterUrls(attachment: EventAttachment): boolean {
-            return attachment.type === EventAttachmentType.url;
-        }
-
-        public filterImages(attachment: EventAttachment): boolean {
-            return attachment.type === EventAttachmentType.image;
-        }
-
-        private mounted(): void {
-            this.getEvents();
-        }
+    function filterImages(attachment: EventAttachment): boolean {
+        return attachment.type === EventAttachmentType.image;
     }
 </script>
 
 <style scoped lang="scss">
-    @import '../../assets/scss/variables';
+    @use 'sass:math';
+    @use '@/assets/scss/variables' as *;
 
     .timeline {
         position: relative;
@@ -112,7 +91,7 @@
 
             &:after {
                 left: unset;
-                right: calc(#{$timelineWidth - (($eventDotSize - $timelineWidth) / 2)} + #{$sectionPadding * 2} + #{$timelineSmallScreenRightOffset});
+                right: calc(#{$timelineWidth - (math.div($eventDotSize - $timelineWidth, 2))} + #{$sectionPadding * 2} + #{$timelineSmallScreenRightOffset});
             }
         }
     }

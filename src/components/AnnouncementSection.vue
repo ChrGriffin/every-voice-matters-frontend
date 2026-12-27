@@ -10,22 +10,18 @@
     </section>
 </template>
 
-<script lang="ts">
-    import { Component, Prop, Vue } from 'vue-property-decorator';
-    import ChevronRight from './../assets/images/chevron-right-solid.svg?inline';
-    import ChevronLeft from './../assets/images/chevron-left-solid.svg?inline';
+<script setup lang="ts">
+    import ChevronRight from '@/assets/images/chevron-right-solid.svg?component';
+    import ChevronLeft from '@/assets/images/chevron-left-solid.svg?component';
 
-    @Component({
-        components: { ChevronRight, ChevronLeft },
-    })
-    export default class AnnouncementSection extends Vue {
-        @Prop() url!: string;
-        @Prop() text!: string;
-    }
+    defineProps<{
+        url: string;
+        text: string;
+    }>();
 </script>
 
 <style scoped lang="scss">
-    @import '../assets/scss/variables';
+    @use '@/assets/scss/variables' as *;
 
     $transitionTime: 0.15s;
     $chevronOpacity: 0.2;
